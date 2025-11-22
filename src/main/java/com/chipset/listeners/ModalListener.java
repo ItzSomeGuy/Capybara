@@ -13,6 +13,7 @@ import net.dv8tion.jda.api.interactions.components.ActionRow;
 import net.dv8tion.jda.api.interactions.components.buttons.Button;
 import net.dv8tion.jda.api.utils.messages.MessageCreateData;
 import org.jetbrains.annotations.NotNull;
+import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
 
 import java.util.List;
 import java.util.Objects;
@@ -30,6 +31,17 @@ public class ModalListener extends ListenerAdapter {
             assert lfg_board != null;
             lfg_board.createForumPost(game, MessageCreateData.fromContent(desc)).queue(channel -> {
                 channel.getThreadChannel().addThreadMember(Objects.requireNonNull(event.getMember())).queue();
+
+                // Also announce in #cool_new_stuffs
+                long coolNewStuffsId = 724847703208755231L;
+                TextChannel coolNewStuffs = event.getGuild().getTextChannelById(coolNewStuffsId);
+                if (coolNewStuffs != null) {
+                    String threadLink = channel.getThreadChannel().getAsMention();
+                    coolNewStuffs.sendMessage(
+                            "A new LFG was created! Check out " + threadLink + "\n" +
+                                    "Click the reaction in the forum channel to join the LFG!"
+                    ).queue();
+                }
             });
 
             event.reply("A LFG for " + game + " was created!").setEphemeral(true).queue();
