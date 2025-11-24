@@ -24,18 +24,18 @@ public class LFG extends SlashCommand {
         this.help = "looking for games";
 
         this.children = new SlashCommand[]{
-                new SubLFGBirth(),
-                new SubLFGAbort()
+                new SubLFGCreate(),
+                new SubLFGDelete()
         };
     }
 
     @Override
     protected void execute(SlashCommandEvent event) {}
 
-    private static class SubLFGBirth extends SlashCommand {
-        public SubLFGBirth() {
-            this.name = "birth";
-            this.help = "you get your partner preggo with your new LFG. Sadly your partner was lost in the process...";
+    private static class SubLFGCreate extends SlashCommand {
+        public SubLFGCreate() {
+            this.name = "create";
+            this.help = "create a new LFG to play some games with your friend";
         }
 
         @Override
@@ -60,21 +60,21 @@ public class LFG extends SlashCommand {
             event.replyModal(modal).queue();
         }
     }
-    private static class SubLFGAbort extends SlashCommand {
-        public SubLFGAbort() {
-            this.name = "abort";
-            this.help = "you better grab your coat hanger..";
+    private static class SubLFGDelete extends SlashCommand {
+        public SubLFGDelete() {
+            this.name = "remove";
+            this.help = "removes an existing LFG";
         }
 
         @Override
         protected void execute(SlashCommandEvent event) {
-            EntitySelectMenu menu = EntitySelectMenu.create("lfg_abort", EntitySelectMenu.SelectTarget.CHANNEL)
-                    .setPlaceholder("who gets the coat hanger tonight?")
+            EntitySelectMenu menu = EntitySelectMenu.create("lfg_remove", EntitySelectMenu.SelectTarget.CHANNEL)
+                    .setPlaceholder("who gets the chopping block tonight?")
                     .setChannelTypes(ChannelType.GUILD_PUBLIC_THREAD)
                     .setRequiredRange(1, 1)
                     .build();
 
-            event.reply("What LFG would you like to abort?")
+            event.reply("What LFG would you like to remove?")
                     .addActionRow(menu)
                     .setEphemeral(true)
                     .queue();
